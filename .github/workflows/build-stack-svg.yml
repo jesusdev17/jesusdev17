@@ -21,125 +21,109 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow & CairoSVG
-        run: pip install pillow cairosvg
-
-      - name: Generate assets/stack.svg with PNG-embedded logos
+      - name: Generate assets/stack.svg with embedded logos
         run: |
           python - <<'EOF'
           import base64
           import html
-          import io
+          import urllib.error
           import urllib.request
           from pathlib import Path
-          import cairosvg
-          from PIL import Image
 
           SECTIONS = [
               (
                   "Lenguajes",
                   [
-                      ("TypeScript", "https://cdn.simpleicons.org/typescript/3178C6", "ts"),
-                      ("JavaScript", "https://cdn.simpleicons.org/javascript/F7DF1E", "js"),
-                      ("Python", "https://cdn.simpleicons.org/python/3776AB", "py"),
-                      ("Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", "java"),
+                      ("TypeScript", "https://cdn.simpleicons.org/typescript/3178C6"),
+                      ("JavaScript", "https://cdn.simpleicons.org/javascript/F7DF1E"),
+                      ("Python", "https://cdn.simpleicons.org/python/3776AB"),
+                      ("Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"),
                   ],
               ),
               (
                   "Frontend",
                   [
-                      ("HTML5", "https://cdn.simpleicons.org/html5/E34F26", "html"),
-                      ("CSS3", "https://cdn.simpleicons.org/css3/1572B6", "css"),
-                      ("React", "https://cdn.simpleicons.org/react/61DAFB", "react"),
-                      ("Angular", "https://cdn.simpleicons.org/angular/DD0031", "angular"),
-                      ("Vite", "https://cdn.simpleicons.org/vite/646CFF", "vite"),
-                      ("Tailwind", "https://cdn.simpleicons.org/tailwindcss/06B6D4", "tailwind"),
-                      ("Bootstrap", "https://cdn.simpleicons.org/bootstrap/7952B3", "bootstrap"),
+                      ("HTML5", "https://cdn.simpleicons.org/html5/E34F26"),
+                      ("CSS3", "https://cdn.simpleicons.org/css3/1572B6"),
+                      ("React", "https://cdn.simpleicons.org/react/61DAFB"),
+                      ("Angular", "https://cdn.simpleicons.org/angular/DD0031"),
+                      ("Vite", "https://cdn.simpleicons.org/vite/646CFF"),
+                      ("Tailwind", "https://cdn.simpleicons.org/tailwindcss/06B6D4"),
+                      ("Bootstrap", "https://cdn.simpleicons.org/bootstrap/7952B3"),
                   ],
               ),
               (
                   "Backend",
                   [
-                      ("NestJS", "https://cdn.simpleicons.org/nestjs/E0234E", "nestjs"),
-                      ("Express", "https://cdn.simpleicons.org/express/FFFFFF", "express"),
-                      ("Django", "https://cdn.simpleicons.org/django/44B78B", "django"),
-                      ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg", None),
+                      ("NestJS", "https://cdn.simpleicons.org/nestjs/E0234E"),
+                      ("Express", "https://cdn.simpleicons.org/express/FFFFFF"),
+                      ("Django", "https://cdn.simpleicons.org/django/44B78B"),
+                      ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"),
                   ],
               ),
               (
                   "Bases de Datos",
                   [
-                      ("PostgreSQL", "https://cdn.simpleicons.org/postgresql/4169E1", "postgres"),
-                      ("MySQL", "https://cdn.simpleicons.org/mysql/4479A1", "mysql"),
-                      ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg", None),
-                      ("Prisma", "https://cdn.simpleicons.org/prisma/FFFFFF", "prisma"),
-                      ("Supabase", "https://cdn.simpleicons.org/supabase/3ECF8E", "supabase"),
-                      ("Firebase", "https://cdn.simpleicons.org/firebase/FFCA28", "firebase"),
-                      ("MongoDB", "https://cdn.simpleicons.org/mongodb/47A248", "mongodb"),
+                      ("PostgreSQL", "https://cdn.simpleicons.org/postgresql/4169E1"),
+                      ("MySQL", "https://cdn.simpleicons.org/mysql/4479A1"),
+                      ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"),
+                      ("Prisma", "https://cdn.simpleicons.org/prisma/FFFFFF"),
+                      ("Supabase", "https://cdn.simpleicons.org/supabase/3ECF8E"),
+                      ("Firebase", "https://cdn.simpleicons.org/firebase/FFCA28"),
+                      ("MongoDB", "https://cdn.simpleicons.org/mongodb/47A248"),
                   ],
               ),
               (
                   "DevOps, Cloud & Virtualización",
                   [
-                      ("Docker", "https://cdn.simpleicons.org/docker/2496ED", "docker"),
-                      ("Git", "https://cdn.simpleicons.org/git/F05032", "git"),
-                      ("GitHub", "https://cdn.simpleicons.org/github/FFFFFF", "github"),
-                      ("Vercel", "https://cdn.simpleicons.org/vercel/FFFFFF", "vercel"),
-                      ("Render", "https://cdn.simpleicons.org/render/FFFFFF", None),
-                      ("Ubuntu", "https://cdn.simpleicons.org/ubuntu/E95420", "ubuntu"),
-                      ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg", None),
+                      ("Docker", "https://cdn.simpleicons.org/docker/2496ED"),
+                      ("Git", "https://cdn.simpleicons.org/git/F05032"),
+                      ("GitHub", "https://cdn.simpleicons.org/github/FFFFFF"),
+                      ("Vercel", "https://cdn.simpleicons.org/vercel/FFFFFF"),
+                      ("Render", "https://cdn.simpleicons.org/render/FFFFFF"),
+                      ("Ubuntu", "https://cdn.simpleicons.org/ubuntu/E95420"),
+                      ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg"),
                   ],
               ),
               (
                   "Herramientas, Diseño & Datos",
                   [
-                      ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", "vscode"),
-                      ("Postman", "https://cdn.simpleicons.org/postman/FF6C37", "postman"),
-                      ("Figma", "https://cdn.simpleicons.org/figma/F24E1E", "figma"),
-                      ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg", None),
-                      ("Lucidchart", "https://cdn.simpleicons.org/lucid/FFFFFF", None),
-                      ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg", None),
+                      ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"),
+                      ("Postman", "https://cdn.simpleicons.org/postman/FF6C37"),
+                      ("Figma", "https://cdn.simpleicons.org/figma/F24E1E"),
+                      ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg"),
+                      ("Lucidchart", "https://cdn.simpleicons.org/lucid/FFFFFF"),
+                      ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg"),
                   ],
               ),
               (
                   "IA & Asistentes de Código",
                   [
-                      ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg", None),
-                      ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg", None),
-                      ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg", None),
-                      ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg", None),
-                      ("Windsurf", "https://cdn.simpleicons.org/windsurf/FFFFFF", None),
-                      ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png", None),
+                      ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg"),
+                      ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg"),
+                      ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"),
+                      ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg"),
+                      ("Windsurf", "https://cdn.simpleicons.org/windsurf/FFFFFF"),
+                      ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png"),
                   ],
               ),
           ]
 
-          def fetch_bytes(url: str):
+          def fetch_data_uri(url: str):
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              with urllib.request.urlopen(req, timeout=12) as resp:
-                  return resp.read()
-
-          def to_png_data_uri(url: str, skill_key: str | None) -> str | None:
               try:
-                  raw = fetch_bytes(url)
-                  if url.endswith(".svg"):
-                      png_bytes = cairosvg.svg2png(bytestring=raw, output_width=128, output_height=128)
-                  else:
-                      im = Image.open(io.BytesIO(raw)).convert("RGBA").resize((128, 128), Image.Resampling.LANCZOS)
-                      buf = io.BytesIO()
-                      im.save(buf, format="PNG")
-                      png_bytes = buf.getvalue()
-                  return "data:image/png;base64," + base64.b64encode(png_bytes).decode("ascii")
-              except Exception:
-                  if skill_key:
-                      try:
-                          raw = fetch_bytes(f"https://skillicons.dev/icons?i={skill_key}")
-                          im = Image.open(io.BytesIO(raw)).convert("RGBA").resize((128, 128), Image.Resampling.LANCZOS)
-                          buf = io.BytesIO()
-                          im.save(buf, format="PNG")
-                          return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-                      except Exception:
-                          return None
+                  with urllib.request.urlopen(req, timeout=12) as resp:
+                      data = resp.read()
+                      ctype = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                      if url.endswith(".svg") or "svg" in ctype:
+                          mime = "image/svg+xml"
+                      elif url.endswith(".png") or "png" in ctype:
+                          mime = "image/png"
+                      else:
+                          mime = "image/svg+xml"
+                      b64 = base64.b64encode(data).decode("ascii")
+                      return f"data:{mime};base64,{b64}"
+              except (urllib.error.URLError, TimeoutError, Exception):
                   return None
 
           WIDTH = 900
@@ -160,7 +144,7 @@ jobs:
               )
               y += 10
 
-              for idx, (label, url, skill_key) in enumerate(items):
+              for idx, (label, url) in enumerate(items):
                   row = idx // COLS
                   col = idx % COLS
                   x = PAD_X + col * (CARD_W + COL_GAP)
@@ -171,7 +155,7 @@ jobs:
                       f'rx="8" fill="#1b0c0e" stroke="#3a1719" stroke-width="1"/>'
                   )
 
-                  uri = to_png_data_uri(url, skill_key)
+                  uri = fetch_data_uri(url)
                   icon_size = 28
                   icon_x = x + (CARD_W - icon_size) / 2
                   icon_y = cy + 9
@@ -218,7 +202,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f assets/stack.svg
           if ! git diff --staged --quiet; then
-            git commit -m "chore: build categorized stack.svg with PNG-embedded logos"
+            git commit -m "chore: build categorized stack.svg with logos"
             for i in 1 2 3; do
               git pull --rebase --autostash origin main && git push && break
               sleep 2
