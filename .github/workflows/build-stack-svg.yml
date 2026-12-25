@@ -26,104 +26,115 @@ jobs:
           python - <<'EOF'
           import base64
           import html
+          import re
           import urllib.error
           import urllib.request
           from pathlib import Path
 
+          # Tuple format: (Label, URL, optional hex color to tint monochrome SVGs)
           SECTIONS = [
               (
                   "Lenguajes",
                   [
-                      ("TypeScript", "https://cdn.simpleicons.org/typescript/3178C6"),
-                      ("JavaScript", "https://cdn.simpleicons.org/javascript/F7DF1E"),
-                      ("Python", "https://cdn.simpleicons.org/python/3776AB"),
-                      ("Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"),
+                      ("TypeScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/typescript.svg", "#3178C6"),
+                      ("JavaScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/javascript.svg", "#F7DF1E"),
+                      ("Python", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/python.svg", "#3776AB"),
+                      ("Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", None),
                   ],
               ),
               (
                   "Frontend",
                   [
-                      ("HTML5", "https://cdn.simpleicons.org/html5/E34F26"),
-                      ("CSS3", "https://cdn.simpleicons.org/css3/1572B6"),
-                      ("React", "https://cdn.simpleicons.org/react/61DAFB"),
-                      ("Angular", "https://cdn.simpleicons.org/angular/DD0031"),
-                      ("Vite", "https://cdn.simpleicons.org/vite/646CFF"),
-                      ("Tailwind", "https://cdn.simpleicons.org/tailwindcss/06B6D4"),
-                      ("Bootstrap", "https://cdn.simpleicons.org/bootstrap/7952B3"),
+                      ("HTML5", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/html5.svg", "#E34F26"),
+                      ("CSS3", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/css3.svg", "#1572B6"),
+                      ("React", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/react.svg", "#61DAFB"),
+                      ("Angular", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/angular.svg", "#DD0031"),
+                      ("Vite", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/vite.svg", "#646CFF"),
+                      ("Tailwind", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/tailwindcss.svg", "#06B6D4"),
+                      ("Bootstrap", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/bootstrap.svg", "#7952B3"),
                   ],
               ),
               (
                   "Backend",
                   [
-                      ("NestJS", "https://cdn.simpleicons.org/nestjs/E0234E"),
-                      ("Express", "https://cdn.simpleicons.org/express/FFFFFF"),
-                      ("Django", "https://cdn.simpleicons.org/django/44B78B"),
-                      ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"),
+                      ("NestJS", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nestjs.svg", "#E0234E"),
+                      ("Express", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/express.svg", "#FFFFFF"),
+                      ("Django", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/django.svg", "#44B78B"),
+                      ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg", None),
                   ],
               ),
               (
                   "Bases de Datos",
                   [
-                      ("PostgreSQL", "https://cdn.simpleicons.org/postgresql/4169E1"),
-                      ("MySQL", "https://cdn.simpleicons.org/mysql/4479A1"),
-                      ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"),
-                      ("Prisma", "https://cdn.simpleicons.org/prisma/FFFFFF"),
-                      ("Supabase", "https://cdn.simpleicons.org/supabase/3ECF8E"),
-                      ("Firebase", "https://cdn.simpleicons.org/firebase/FFCA28"),
-                      ("MongoDB", "https://cdn.simpleicons.org/mongodb/47A248"),
+                      ("PostgreSQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg", "#4169E1"),
+                      ("MySQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mysql.svg", "#4479A1"),
+                      ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg", None),
+                      ("Prisma", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/prisma.svg", "#FFFFFF"),
+                      ("Supabase", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/supabase.svg", "#3ECF8E"),
+                      ("Firebase", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/firebase.svg", "#FFCA28"),
+                      ("MongoDB", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mongodb.svg", "#47A248"),
                   ],
               ),
               (
                   "DevOps, Cloud & Virtualización",
                   [
-                      ("Docker", "https://cdn.simpleicons.org/docker/2496ED"),
-                      ("Git", "https://cdn.simpleicons.org/git/F05032"),
-                      ("GitHub", "https://cdn.simpleicons.org/github/FFFFFF"),
-                      ("Vercel", "https://cdn.simpleicons.org/vercel/FFFFFF"),
-                      ("Render", "https://cdn.simpleicons.org/render/FFFFFF"),
-                      ("Ubuntu", "https://cdn.simpleicons.org/ubuntu/E95420"),
-                      ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg"),
+                      ("Docker", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docker.svg", "#2496ED"),
+                      ("Git", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/git.svg", "#F05032"),
+                      ("GitHub", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg", "#FFFFFF"),
+                      ("Vercel", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/vercel.svg", "#FFFFFF"),
+                      ("Render", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/render.svg", "#FFFFFF"),
+                      ("Ubuntu", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ubuntu.svg", "#E95420"),
+                      ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg", None),
                   ],
               ),
               (
                   "Herramientas, Diseño & Datos",
                   [
-                      ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"),
-                      ("Postman", "https://cdn.simpleicons.org/postman/FF6C37"),
-                      ("Figma", "https://cdn.simpleicons.org/figma/F24E1E"),
-                      ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg"),
-                      ("Lucidchart", "https://cdn.simpleicons.org/lucid/FFFFFF"),
-                      ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg"),
+                      ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", None),
+                      ("Postman", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postman.svg", "#FF6C37"),
+                      ("Figma", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/figma.svg", "#F24E1E"),
+                      ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg", None),
+                      ("Lucidchart", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/lucid.svg", "#FFFFFF"),
+                      ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg", None),
                   ],
               ),
               (
                   "IA & Asistentes de Código",
                   [
-                      ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg"),
-                      ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg"),
-                      ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"),
-                      ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg"),
-                      ("Windsurf", "https://cdn.simpleicons.org/windsurf/FFFFFF"),
-                      ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png"),
+                      ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg", None),
+                      ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg", None),
+                      ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg", None),
+                      ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg", None),
+                      ("Windsurf", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/windsurf.svg", "#FFFFFF"),
+                      ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png", None),
                   ],
               ),
           ]
 
-          def fetch_data_uri(url: str):
+          def tint_svg(data: bytes, hex_color: str) -> bytes:
+              text = data.decode("utf-8", errors="replace")
+              # Add fill attribute to the root <svg ...> tag
+              text = re.sub(r"<svg\b", f'<svg fill="{hex_color}"', text, count=1)
+              return text.encode("utf-8")
+
+          def fetch_data_uri(label: str, url: str, color: str | None = None):
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
               try:
-                  with urllib.request.urlopen(req, timeout=12) as resp:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
                       data = resp.read()
                       ctype = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
                       if url.endswith(".svg") or "svg" in ctype:
                           mime = "image/svg+xml"
+                          if color:
+                              data = tint_svg(data, color)
                       elif url.endswith(".png") or "png" in ctype:
                           mime = "image/png"
                       else:
                           mime = "image/svg+xml"
                       b64 = base64.b64encode(data).decode("ascii")
                       return f"data:{mime};base64,{b64}"
-              except (urllib.error.URLError, TimeoutError, Exception):
+              except Exception as exc:
+                  print(f"[WARN] Failed to fetch {label} ({url}): {exc}")
                   return None
 
           WIDTH = 900
@@ -144,7 +155,7 @@ jobs:
               )
               y += 10
 
-              for idx, (label, url) in enumerate(items):
+              for idx, (label, url, color) in enumerate(items):
                   row = idx // COLS
                   col = idx % COLS
                   x = PAD_X + col * (CARD_W + COL_GAP)
@@ -155,7 +166,7 @@ jobs:
                       f'rx="8" fill="#1b0c0e" stroke="#3a1719" stroke-width="1"/>'
                   )
 
-                  uri = fetch_data_uri(url)
+                  uri = fetch_data_uri(label, url, color)
                   icon_size = 28
                   icon_x = x + (CARD_W - icon_size) / 2
                   icon_y = cy + 9
