@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="JESUSS Banner" />
+  <img src="./assets/header.png?v=1" width="100%" alt="JESUSS Banner" />
 </p>
 
 <p align="center">
