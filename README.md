@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/stack.png?v=7" width="100%" alt="Tech Stack" />
+  <img src="./assets/stack.svg?v=7" width="100%" alt="Tech Stack" />
 </p>
 
 <p align="center">
