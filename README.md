@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/header.png?v=7" width="100%" alt="JESUSS Banner" />
+  <img src="./assets/header.png?v=8" width="100%" alt="JESUSS Banner" />
 </p>
 
 <p align="center">
-  <img src="./assets/git-log.svg?v=7" width="100%" alt="git log graph" />
+  <img src="./assets/git-log.svg?v=8" width="100%" alt="git log graph" />
 </p>
 
 <p align="center">
-  <img src="./assets/stack.svg?v=7" width="100%" alt="Tech Stack" />
+  <img src="./assets/stack.svg?v=8" width="100%" alt="Tech Stack" />
 </p>
 
 <p align="center">
