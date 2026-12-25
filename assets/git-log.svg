@@ -1,5 +1,5 @@
-<svg width="960" height="235" viewBox="0 0 960 235" xmlns="http://www.w3.org/2000/svg">
-  <rect width="960" height="235" rx="14" fill="#12090a" stroke="#3a1719" stroke-width="2" />
+<svg width="960" height="260" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="260" rx="14" fill="#12090a" stroke="#3a1719" stroke-width="2" />
 
   <text x="28" y="42" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="18" font-weight="700">$ git log --sobre-mi</text>
   <line x1="20" y1="58" x2="940" y2="58" stroke="#2d1416" stroke-width="1" />
@@ -21,6 +21,9 @@
   
   <rect x="42" y="190" width="12" height="12" rx="2" fill="#ff2a3c" />
   <text x="76" y="201" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="14">
-    📊 Analista de datos y BI en formación, enfocado en modelado, dashboards en Power BI y automatización de reportes en Excel.
+    📊 Analista de datos y BI en formación, enfocado en modelado, dashboards en Power BI
+  </text>
+  <text x="100" y="225" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="14">
+    y automatización de reportes en Excel.
   </text>
 </svg>
