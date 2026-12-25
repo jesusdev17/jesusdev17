@@ -1,0 +1,91 @@
+name: Build LED Header SVG
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/jesus-pixel.png"
+      - ".github/workflows/build-header.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow & NumPy
+        run: pip install pillow numpy
+
+      - name: Generate header.svg
+        run: |
+          python - <<'EOF'
+          import numpy as np
+          from PIL import Image
+
+          SRC = "assets/jesus-pixel.png"
+          OUT = "assets/header.svg"
+
+          # Área del retrato dentro del SVG 900x280
+          BOX_X, BOX_Y, BOX_W, BOX_H = 24, 24, 232, 232
+          COLS, ROWS = 34, 34
+          CELL_W = BOX_W / COLS
+          CELL_H = BOX_H / ROWS
+          R = min(CELL_W, CELL_H) * 0.38
+
+          img = Image.open(SRC).convert("RGB").resize((COLS, ROWS), Image.Resampling.BILINEAR)
+          arr = np.asarray(img, dtype=np.float32)
+
+          parts = [
+              '<svg width="900" height="280" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">',
+              '  <rect width="900" height="280" rx="14" fill="#12090a" stroke="#3a1719" stroke-width="2"/>',
+              f'  <rect x="{BOX_X - 4}" y="{BOX_Y - 4}" width="{BOX_W + 8}" height="{BOX_H + 8}" rx="10" fill="#0b0405" stroke="#2a1113" stroke-width="1"/>',
+              '  <g id="face-leds">',
+          ]
+
+          for y in range(ROWS):
+              for x in range(COLS):
+                  r, g, b = arr[y, x]
+                  lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+                  red = int(28 + 227 * (lum ** 0.85))
+                  green = int(6 + 24 * (lum ** 2.4))
+                  blue = int(10 + 20 * (lum ** 2.6))
+                  cx = BOX_X + (x + 0.5) * CELL_W
+                  cy = BOX_Y + (y + 0.5) * CELL_H
+                  parts.append(
+                      f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R:.2f}" fill="rgb({red},{green},{blue})"/>'
+                  )
+
+          parts.extend([
+              '  </g>',
+              '  <text x="580" y="135" text-anchor="middle" fill="#ff2a3c"',
+              '        font-family="monospace, \'Courier New\'" font-size="96" font-weight="900"',
+              '        letter-spacing="10">JESUSS</text>',
+              '  <text x="580" y="190" text-anchor="middle" fill="#ffffff"',
+              '        font-family="monospace, \'Courier New\'" font-size="18" font-weight="700">',
+              '    Full-Stack Developer &amp; Systems Engineering Student',
+              '  </text>',
+              '  <text x="580" y="220" text-anchor="middle" fill="#a8a8a8"',
+              '        font-family="monospace, \'Courier New\'" font-size="15">',
+              '    ✦ Perú · UCV (9no ciclo)',
+              '  </text>',
+              '</svg>',
+          ])
+
+          with open(OUT, "w", encoding="utf-8") as f:
+              f.write("\n".join(parts))
+          EOF
+
+      - name: Commit updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/header.svg
+          git diff --staged --quiet || git commit -m "chore: update LED header SVG"
+          git push
