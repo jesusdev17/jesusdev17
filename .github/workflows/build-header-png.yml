@@ -63,12 +63,13 @@ jobs:
           f_title = load_font(62)
           f_sub = load_font(19)
           f_meta = load_font(14)
-          f_stack = load_font(13)
+          f_handle = load_font(14)
 
-          draw.text((580, 96), "JESUS ARICA", fill=(255, 42, 60, 255), font=f_title, anchor="mm")
-          draw.text((580, 148), "Full-Stack Developer & Data / BI Analyst", fill=(255, 255, 255, 255), font=f_sub, anchor="mm")
-          draw.text((580, 182), "✦ Perú · UCV · Ingeniería de Sistemas (9no ciclo)", fill=(190, 190, 190, 255), font=f_meta, anchor="mm")
-          draw.text((580, 220), "@jesusdev17", fill=(255, 123, 134, 255), font=f_stack, anchor="mm")
+          draw.text((590, 86), "JESUS ARICA", fill=(255, 42, 60, 255), font=f_title, anchor="mm")
+          draw.text((590, 134), "Full-Stack Developer & Data / BI Analyst", fill=(255, 255, 255, 255), font=f_sub, anchor="mm")
+          draw.line([(445, 162), (735, 162)], fill=(75, 28, 32, 255), width=1)
+          draw.text((590, 186), "✦ Perú · UCV · Ingeniería de Sistemas (9no ciclo)", fill=(195, 195, 195, 255), font=f_meta, anchor="mm")
+          draw.text((590, 214), "@jesusdev17", fill=(255, 123, 134, 255), font=f_handle, anchor="mm")
 
           canvas.convert("RGB").save("assets/header.png", optimize=True)
           EOF
