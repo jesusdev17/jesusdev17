@@ -13,68 +13,57 @@
 
 ## 💼 Tech Stack
 
-**Lenguajes**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=ts,js,py,java" />
-</p>
-
-**Frontend**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=html,css,react,angular,vite,tailwind,bootstrap" />
-</p>
-
-**Backend**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=nestjs,express,django" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg" width="44" height="44" alt="JWT" />
-</p>
-
-**Bases de Datos**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg" width="44" height="44" alt="SQL Server" />
-  &nbsp;
-  <img src="https://skillicons.dev/icons?i=prisma,supabase,firebase,mongodb" />
-</p>
-
-**DevOps, Cloud & Virtualización**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=docker,git,github,vercel" />
-  &nbsp;
-  <img src="https://cdn.simpleicons.org/render/FFFFFF" width="44" height="44" alt="Render" />
-  &nbsp;
-  <img src="https://skillicons.dev/icons?i=ubuntu" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg" width="44" height="44" alt="VMware Workstation Pro" />
-</p>
-
-**Herramientas, Diseño & Datos**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=vscode,postman,figma" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg" width="44" height="44" alt="draw.io" />
-  &nbsp;
-  <img src="https://cdn.simpleicons.org/lucid/FFFFFF" width="44" height="44" alt="Lucidchart" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg" width="44" height="44" alt="Power BI" />
-</p>
-
-**IA & Asistentes de Código**
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg" width="44" height="44" alt="Gemini" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg" width="44" height="44" alt="Codex" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg" width="44" height="44" alt="Claude Code" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg" width="44" height="44" alt="Ollama" />
-  &nbsp;
-  <img src="https://cdn.simpleicons.org/windsurf/FFFFFF" width="44" height="44" alt="Windsurf" />
-  &nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png" width="44" height="44" alt="Google Antigravity" />
-</p>
+<table>
+  <tr>
+    <td valign="top" width="64%">
+      <strong>Lenguajes</strong><br>
+      <img src="https://skillicons.dev/icons?i=ts,js,py,java" /><br><br>
+      <strong>Frontend</strong><br>
+      <img src="https://skillicons.dev/icons?i=html,css,react,angular,vite,tailwind,bootstrap" /><br><br>
+      <strong>Backend</strong><br>
+      <img src="https://skillicons.dev/icons?i=nestjs,express,django" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg" width="44" height="44" alt="JWT" /><br><br>
+      <strong>Bases de Datos</strong><br>
+      <img src="https://skillicons.dev/icons?i=postgres,mysql" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg" width="44" height="44" alt="SQL Server" />
+      &nbsp;
+      <img src="https://skillicons.dev/icons?i=prisma,supabase,firebase,mongodb" /><br><br>
+      <strong>DevOps, Cloud & Virtualización</strong><br>
+      <img src="https://skillicons.dev/icons?i=docker,git,github,vercel" />
+      &nbsp;
+      <img src="https://cdn.simpleicons.org/render/FFFFFF" width="44" height="44" alt="Render" />
+      &nbsp;
+      <img src="https://skillicons.dev/icons?i=ubuntu" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg" width="44" height="44" alt="VMware Workstation Pro" /><br><br>
+      <strong>Herramientas, Diseño & Datos</strong><br>
+      <img src="https://skillicons.dev/icons?i=vscode,postman,figma" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg" width="44" height="44" alt="draw.io" />
+      &nbsp;
+      <img src="https://cdn.simpleicons.org/lucid/FFFFFF" width="44" height="44" alt="Lucidchart" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg" width="44" height="44" alt="Power BI" /><br><br>
+      <strong>IA & Asistentes de Código</strong><br>
+      <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg" width="44" height="44" alt="Gemini" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg" width="44" height="44" alt="Codex" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg" width="44" height="44" alt="Claude Code" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg" width="44" height="44" alt="Ollama" />
+      &nbsp;
+      <img src="https://cdn.simpleicons.org/windsurf/FFFFFF" width="44" height="44" alt="Windsurf" />
+      &nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png" width="44" height="44" alt="Google Antigravity" />
+    </td>
+    <td valign="middle" align="center" width="36%">
+      <img src="assets/jesus-pixel.png" width="100%" alt="Jesuss LED Pixel Portrait" style="border-radius: 8px;" />
+    </td>
+  </tr>
+</table>
 
 ---
 
