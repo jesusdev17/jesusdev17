@@ -15,10 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check input image
+        run: |
+          ls -la assets || true
+          test -f assets/jesus-pixel.png
 
       - name: Install Pillow & NumPy
         run: pip install pillow numpy
@@ -32,7 +39,6 @@ jobs:
           SRC = "assets/jesus-pixel.png"
           OUT = "assets/header.svg"
 
-          # Área del retrato dentro del SVG 900x280
           BOX_X, BOX_Y, BOX_W, BOX_H = 24, 24, 232, 232
           COLS, ROWS = 34, 34
           CELL_W = BOX_W / COLS
@@ -86,6 +92,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/header.svg
-          git diff --staged --quiet || git commit -m "chore: update LED header SVG"
-          git push
+          git add -f assets/header.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update LED header SVG"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 2
+            done
+          fi
