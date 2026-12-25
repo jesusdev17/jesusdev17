@@ -1,0 +1,29 @@
+<svg width="900" height="230" viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="230" rx="14" fill="#12090a" stroke="#3a1719" stroke-width="2" />
+  <text x="28" y="42" fill="#e6e6e6" font-family="monospace" font-size="18" font-weight="700">$ ls stack/</text>
+  <line x1="20" y1="58" x2="880" y2="58" stroke="#2d1416" stroke-width="1" />
+
+  
+  <g font-family="monospace" font-size="13" fill="#e6e6e6" text-anchor="middle">
+    <rect x="28" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="76" y="110">TypeScript</text>
+    <rect x="135" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="183" y="110">JavaScript</text>
+    <rect x="242" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="290" y="110">Python</text>
+    <rect x="349" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="397" y="110">Java</text>
+    <rect x="456" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="504" y="110">React</text>
+    <rect x="563" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="611" y="110">Angular</text>
+    <rect x="670" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="718" y="110">Node.js</text>
+    <rect x="777" y="76" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="825" y="110">NestJS</text>
+  </g>
+
+  
+  <g font-family="monospace" font-size="13" fill="#e6e6e6" text-anchor="middle">
+    <rect x="28" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="76" y="182">PostgreSQL</text>
+    <rect x="135" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="183" y="182">MySQL</text>
+    <rect x="242" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="290" y="182">Prisma</text>
+    <rect x="349" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="397" y="182">Supabase</text>
+    <rect x="456" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="504" y="182">Docker</text>
+    <rect x="563" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="611" y="182">Git</text>
+    <rect x="670" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="718" y="182">Power BI</text>
+    <rect x="777" y="148" width="96" height="58" rx="8" fill="#1c0d0f" stroke="#3a1719" /><text x="825" y="182">Tailwind</text>
+  </g>
+</svg>
