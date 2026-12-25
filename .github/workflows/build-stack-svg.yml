@@ -34,7 +34,7 @@ jobs:
           # Tuple format: (Label, URL, optional hex color to tint monochrome SVGs)
           SECTIONS = [
               (
-                  "Lenguajes",
+                  "Lenguajes/",
                   [
                       ("TypeScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/typescript.svg", "#3178C6"),
                       ("JavaScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/javascript.svg", "#F7DF1E"),
@@ -43,7 +43,7 @@ jobs:
                   ],
               ),
               (
-                  "Frontend",
+                  "Frontend/",
                   [
                       ("HTML5", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/html5.svg", "#E34F26"),
                       ("CSS3", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/css3.svg", "#1572B6"),
@@ -55,7 +55,7 @@ jobs:
                   ],
               ),
               (
-                  "Backend",
+                  "Backend/",
                   [
                       ("NestJS", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nestjs.svg", "#E0234E"),
                       ("Express", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/express.svg", "#FFFFFF"),
@@ -64,7 +64,7 @@ jobs:
                   ],
               ),
               (
-                  "Bases de Datos",
+                  "Bases de Datos/",
                   [
                       ("PostgreSQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg", "#4169E1"),
                       ("MySQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mysql.svg", "#4479A1"),
@@ -76,7 +76,7 @@ jobs:
                   ],
               ),
               (
-                  "DevOps, Cloud & Virtualización",
+                  "DevOps, Cloud & Virtualización/",
                   [
                       ("Docker", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docker.svg", "#2496ED"),
                       ("Git", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/git.svg", "#F05032"),
@@ -88,7 +88,7 @@ jobs:
                   ],
               ),
               (
-                  "Herramientas, Diseño & Datos",
+                  "Herramientas, Diseño & Datos/",
                   [
                       ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", None),
                       ("Postman", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postman.svg", "#FF6C37"),
@@ -99,7 +99,7 @@ jobs:
                   ],
               ),
               (
-                  "IA & Asistentes de Código",
+                  "IA & Asistentes de Código/",
                   [
                       ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg", None),
                       ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg", None),
