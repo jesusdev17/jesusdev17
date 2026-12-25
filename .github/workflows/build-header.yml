@@ -1,11 +1,11 @@
-name: Build LED Header SVG
+name: Build Header PNG (Untouched Face)
 
 on:
   workflow_dispatch:
   push:
     paths:
       - "assets/jesus-pixel.png"
-      - ".github/workflows/build-header.yml"
+      - ".github/workflows/build-header-png.yml"
 
 permissions:
   contents: write
@@ -27,75 +27,82 @@ jobs:
           ls -la assets || true
           test -f assets/jesus-pixel.png
 
-      - name: Install Pillow & NumPy
-        run: pip install pillow numpy
+      - name: Install Pillow
+        run: pip install pillow
 
-      - name: Generate header.svg
+      - name: Compose header.png without modifying face pixels
         run: |
           python - <<'EOF'
-          import numpy as np
-          from PIL import Image
+          from PIL import Image, ImageDraw, ImageFont
 
-          SRC = "assets/jesus-pixel.png"
-          OUT = "assets/header.svg"
+          W, H = 900, 280
+          canvas = Image.new("RGBA", (W, H), (18, 9, 10, 255))
+          draw = ImageDraw.Draw(canvas)
 
-          BOX_X, BOX_Y, BOX_W, BOX_H = 24, 24, 232, 232
-          COLS, ROWS = 34, 34
-          CELL_W = BOX_W / COLS
-          CELL_H = BOX_H / ROWS
-          R = min(CELL_W, CELL_H) * 0.38
+          # Borde exterior de la tarjeta
+          draw.rounded_rectangle(
+              [1, 1, W - 2, H - 2],
+              radius=14,
+              outline=(58, 23, 25, 255),
+              width=2,
+          )
 
-          img = Image.open(SRC).convert("RGB").resize((COLS, ROWS), Image.Resampling.BILINEAR)
-          arr = np.asarray(img, dtype=np.float32)
+          # Marco interior para el retrato
+          box_x, box_y, box_w, box_h = 24, 24, 232, 232
+          draw.rounded_rectangle(
+              [box_x - 4, box_y - 4, box_x + box_w + 4, box_y + box_h + 4],
+              radius=10,
+              fill=(11, 4, 5, 255),
+              outline=(42, 17, 19, 255),
+              width=1,
+          )
 
-          parts = [
-              '<svg width="900" height="280" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">',
-              '  <rect width="900" height="280" rx="14" fill="#12090a" stroke="#3a1719" stroke-width="2"/>',
-              f'  <rect x="{BOX_X - 4}" y="{BOX_Y - 4}" width="{BOX_W + 8}" height="{BOX_H + 8}" rx="10" fill="#0b0405" stroke="#2a1113" stroke-width="1"/>',
-              '  <g id="face-leds">',
-          ]
+          # Pega tu imagen exacta sin filtros ni re-coloreo
+          face = Image.open("assets/jesus-pixel.png").convert("RGBA")
+          face = face.resize((box_w, box_h), Image.Resampling.NEAREST)
+          canvas.alpha_composite(face, (box_x, box_y))
 
-          for y in range(ROWS):
-              for x in range(COLS):
-                  r, g, b = arr[y, x]
-                  lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
-                  boost = min(1.0, (lum ** 0.55) * 1.35)
-                  red = int(45 + 210 * boost)
-                  green = int(8 + 55 * (boost ** 2.2))
-                  blue = int(12 + 40 * (boost ** 2.5))
-                  cx = BOX_X + (x + 0.5) * CELL_W
-                  cy = BOX_Y + (y + 0.5) * CELL_H
-                  parts.append(
-                      f'    <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R:.2f}" fill="rgb({red},{green},{blue})"/>'
-                  )
+          def load_font(size):
+              for path in [
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+                  "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+              ]:
+                  try:
+                      return ImageFont.truetype(path, size)
+                  except OSError:
+                      pass
+              return ImageFont.load_default()
 
-          parts.extend([
-              '  </g>',
-              '  <text x="580" y="135" text-anchor="middle" fill="#ff2a3c"',
-              '        font-family="monospace, \'Courier New\'" font-size="96" font-weight="900"',
-              '        letter-spacing="10">JESUSS</text>',
-              '  <text x="580" y="190" text-anchor="middle" fill="#ffffff"',
-              '        font-family="monospace, \'Courier New\'" font-size="18" font-weight="700">',
-              '    Full-Stack Developer &amp; Systems Engineering Student',
-              '  </text>',
-              '  <text x="580" y="220" text-anchor="middle" fill="#a8a8a8"',
-              '        font-family="monospace, \'Courier New\'" font-size="15">',
-              '    ✦ Perú · UCV (9no ciclo)',
-              '  </text>',
-              '</svg>',
-          ])
+          f_title = load_font(84)
+          f_sub = load_font(18)
+          f_meta = load_font(15)
 
-          with open(OUT, "w", encoding="utf-8") as f:
-              f.write("\n".join(parts))
+          draw.text((580, 118), "JESUSS", fill=(255, 42, 60, 255), font=f_title, anchor="mm")
+          draw.text(
+              (580, 185),
+              "Full-Stack Developer & Systems Engineering Student",
+              fill=(255, 255, 255, 255),
+              font=f_sub,
+              anchor="mm",
+          )
+          draw.text(
+              (580, 218),
+              "✦ Perú · UCV (9no ciclo)",
+              fill=(168, 168, 168, 255),
+              font=f_meta,
+              anchor="mm",
+          )
+
+          canvas.convert("RGB").save("assets/header.png", optimize=True)
           EOF
 
-      - name: Commit updated SVG
+      - name: Commit header.png
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f assets/header.svg
+          git add -f assets/header.png
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update LED header SVG"
+            git commit -m "chore: build header.png with untouched face"
             for i in 1 2 3; do
               git pull --rebase --autostash origin main && git push && break
               sleep 2
