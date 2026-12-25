@@ -1,16 +1,103 @@
-## Hi there 👋
+# 👋 ¡Hola! Soy Jesuss
 
-<!--
-**jesusdev17/jesusdev17** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2f8b75,50:1f5f73,100:133a63&height=180&section=header&text=Bienvenid@%20a%20mi%20perfil!&fontSize=42&fontColor=ffffff&fontAlignY=45&desc=Estudiante%20de%20Ingenier%C3%ADa%20de%20Sistemas&descAlignY=75&descAlign=75&descSize=18" width="100%" />
+</p>
 
-Here are some ideas to get you started:
+## 🚀 Sobre mí
+- 🎓 Estudiante de Ingeniería de Sistemas en la UCV (9no ciclo)
+- 💻 Desarrollador web full-stack en formación, enfocado en Frontend, Backend, APIs, Bases de Datos y Docker.
+- 📊 Analista de datos y BI en formación, enfocado en modelado, dashboards en Power BI y automatización de reportes en Excel.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 💼 Tech Stack
+
+**Lenguajes**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=ts,js,py,java" />
+</p>
+
+**Frontend**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=html,css,react,angular,vite,tailwind,bootstrap" />
+</p>
+
+**Backend**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=nestjs,express,django" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg" width="44" height="44" alt="JWT" />
+</p>
+
+**Bases de Datos**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=postgres,mysql" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg" width="44" height="44" alt="SQL Server" />
+  &nbsp;
+  <img src="https://skillicons.dev/icons?i=prisma,supabase,firebase,mongodb" />
+</p>
+
+**DevOps, Cloud & Virtualización**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=docker,git,github,vercel" />
+  &nbsp;
+  <img src="https://cdn.simpleicons.org/render/FFFFFF" width="44" height="44" alt="Render" />
+  &nbsp;
+  <img src="https://skillicons.dev/icons?i=ubuntu" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg" width="44" height="44" alt="VMware Workstation Pro" />
+</p>
+
+**Herramientas, Diseño & Datos**
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=vscode,postman,figma" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg" width="44" height="44" alt="draw.io" />
+  &nbsp;
+  <img src="https://cdn.simpleicons.org/lucid/FFFFFF" width="44" height="44" alt="Lucidchart" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg" width="44" height="44" alt="Power BI" />
+</p>
+
+**IA & Asistentes de Código**
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg" width="44" height="44" alt="Gemini" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg" width="44" height="44" alt="Codex" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg" width="44" height="44" alt="Claude Code" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg" width="44" height="44" alt="Ollama" />
+  &nbsp;
+  <img src="https://cdn.simpleicons.org/windsurf/FFFFFF" width="44" height="44" alt="Windsurf" />
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png" width="44" height="44" alt="Google Antigravity" />
+</p>
+
+---
+
+## 🌐 Conecta conmigo
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/jesusarica" target="_blank">
+    <img src="https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://github.com/jesusdev17" target="_blank">
+    <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
+
+---
+
+## 📈 GitHub Stats
+
+<p align="center">
+  <img height="175" src="https://github-readme-stats.vercel.app/api?username=jesusdev17&show_icons=true&theme=radical&hide_border=true" />
+  <img height="175" src="https://streak-stats.demolab.com?user=jesusdev17&theme=radical&hide_border=true" />
+</p>
+
+<p align="center">
+  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jesusdev17&layout=compact&theme=radical&hide_border=true" />
+</p>
