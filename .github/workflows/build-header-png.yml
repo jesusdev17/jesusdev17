@@ -68,8 +68,7 @@ jobs:
           draw.text((580, 96), "JESUS ARICA", fill=(255, 42, 60, 255), font=f_title, anchor="mm")
           draw.text((580, 148), "Full-Stack Developer & Data / BI Analyst", fill=(255, 255, 255, 255), font=f_sub, anchor="mm")
           draw.text((580, 182), "✦ Perú · UCV · Ingeniería de Sistemas (9no ciclo)", fill=(190, 190, 190, 255), font=f_meta, anchor="mm")
-          draw.text((580, 212), "TS · React · NestJS · PostgreSQL · Power BI · Docker", fill=(255, 123, 134, 255), font=f_stack, anchor="mm")
-          draw.text((580, 238), "@jesusdev17", fill=(130, 130, 130, 255), font=f_stack, anchor="mm")
+          draw.text((580, 220), "@jesusdev17", fill=(255, 123, 134, 255), font=f_stack, anchor="mm")
 
           canvas.convert("RGB").save("assets/header.png", optimize=True)
           EOF
