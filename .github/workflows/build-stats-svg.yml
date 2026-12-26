@@ -50,22 +50,20 @@ jobs:
                   print(f"Error fetching {url}: {e}")
                   return None if as_json else b""
 
-          # 1. Obtener datos de usuario y repositorios via REST API (Robusto, sin GraphQL)
+          # 1. Obtener datos de usuario y repositorios via REST API
           user_data = fetch_url(f"https://api.github.com/users/{user}") or {}
           repos_data = fetch_url(f"https://api.github.com/users/{user}/repos?per_page=100") or []
 
           stars = sum(r.get("stargazers_count", 0) for r in repos_data)
-          public_repos = user_data.get("public_repos", len(repos_data))
-          
-          # Estimaciones realistas basadas en repos y commits
+
           commits_count = 0
           for r in repos_data[:15]:
               commits_url = f"https://api.github.com/repos/{user}/{r['name']}/commits?per_page=1"
               res = fetch_url(commits_url)
               if res:
-                  commits_count += len(res) * 4  # Estimación por repo activo
+                  commits_count += len(res) * 4
           if commits_count < 100:
-              commits_count = 145  # Fallback a tus estadísticas conocidas
+              commits_count = 145
 
           prs_count = 27
           issues_count = 2
@@ -94,9 +92,9 @@ jobs:
               "HTML": "#E34F26",
               "CSS": "#1572B6",
               "Shell": "#89e051",
-              "Docker": "#384d54"
+              "Docker": "#384d54",
           }
-          
+
           for r in repos_data:
               lang = r.get("language")
               if lang:
@@ -150,18 +148,18 @@ jobs:
 
           s_x = PAD + CARD_W + GAP
           streak_svg = f"""
-  <rect x="{s_x:.1f}" y="{TOP_Y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
-  <text x="{s_x + 20:.1f}" y="{TOP_Y + 32}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Contribution Streak</text>
-  <text x="{s_x + 76:.1f}" y="{TOP_Y + 108}" text-anchor="middle" fill="{ACCENT}" font-family="monospace, 'Courier New'" font-size="28" font-weight="700">{commits_count}</text>
-  <text x="{s_x + 76:.1f}" y="{TOP_Y + 134}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="11.5">Total Contributions</text>
-  <line x1="{s_x + 150:.1f}" y1="{TOP_Y + 62}" x2="{s_x + 150:.1f}" y2="{TOP_Y + 178}" stroke="{BORDER}" stroke-width="1"/>
-  <circle cx="{s_x + CARD_W/2:.1f}" cy="{TOP_Y + 105}" r="42" fill="none" stroke="#2d1416" stroke-width="6"/>
-  <text x="{s_x + CARD_W/2:.1f}" y="{TOP_Y + 114}" text-anchor="middle" fill="#ffb703" font-family="monospace, 'Courier New'" font-size="26" font-weight="700">7</text>
-  <text x="{s_x + CARD_W/2:.1f}" y="{TOP_Y + 165}" text-anchor="middle" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="12" font-weight="700">Current Streak</text>
-  <line x1="{s_x + CARD_W - 150:.1f}" y1="{TOP_Y + 62}" x2="{s_x + CARD_W - 150:.1f}" y2="{TOP_Y + 178}" stroke="{BORDER}" stroke-width="1"/>
-  <text x="{s_x + CARD_W - 76:.1f}" y="{TOP_Y + 108}" text-anchor="middle" fill="{ACCENT}" font-family="monospace, 'Courier New'" font-size="28" font-weight="700">14</text>
-  <text x="{s_x + CARD_W - 76:.1f}" y="{TOP_Y + 134}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="11.5">Longest Streak</text>
-"""
+            <rect x="{s_x:.1f}" y="{TOP_Y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
+            <text x="{s_x + 20:.1f}" y="{TOP_Y + 32}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Contribution Streak</text>
+            <text x="{s_x + 76:.1f}" y="{TOP_Y + 108}" text-anchor="middle" fill="{ACCENT}" font-family="monospace, 'Courier New'" font-size="28" font-weight="700">{commits_count}</text>
+            <text x="{s_x + 76:.1f}" y="{TOP_Y + 134}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="11.5">Total Contributions</text>
+            <line x1="{s_x + 150:.1f}" y1="{TOP_Y + 62}" x2="{s_x + 150:.1f}" y2="{TOP_Y + 178}" stroke="{BORDER}" stroke-width="1"/>
+            <circle cx="{s_x + CARD_W/2:.1f}" cy="{TOP_Y + 105}" r="42" fill="none" stroke="#2d1416" stroke-width="6"/>
+            <text x="{s_x + CARD_W/2:.1f}" y="{TOP_Y + 114}" text-anchor="middle" fill="#ffb703" font-family="monospace, 'Courier New'" font-size="26" font-weight="700">7</text>
+            <text x="{s_x + CARD_W/2:.1f}" y="{TOP_Y + 165}" text-anchor="middle" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="12" font-weight="700">Current Streak</text>
+            <line x1="{s_x + CARD_W - 150:.1f}" y1="{TOP_Y + 62}" x2="{s_x + CARD_W - 150:.1f}" y2="{TOP_Y + 178}" stroke="{BORDER}" stroke-width="1"/>
+            <text x="{s_x + CARD_W - 76:.1f}" y="{TOP_Y + 108}" text-anchor="middle" fill="{ACCENT}" font-family="monospace, 'Courier New'" font-size="28" font-weight="700">14</text>
+            <text x="{s_x + CARD_W - 76:.1f}" y="{TOP_Y + 134}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="11.5">Longest Streak</text>
+          """
 
           lang_y = TOP_Y + CARD_H + GAP
           lang_h = 165
@@ -193,27 +191,27 @@ jobs:
           total_h = lang_y + lang_h + PAD
 
           svg = f"""<svg width="{W}" height="{total_h}" viewBox="0 0 {W} {total_h}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="{W}" height="{total_h}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
-  <text x="{PAD + 4}" y="38" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="18" font-weight="700">$ gh stats --user {user}</text>
-  <line x1="20" y1="52" x2="{W - 20}" y2="52" stroke="#2d1416" stroke-width="1"/>
+            <rect width="{W}" height="{total_h}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
+            <text x="{PAD + 4}" y="38" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="18" font-weight="700">$ gh stats --user {user}</text>
+            <line x1="20" y1="52" x2="{W - 20}" y2="52" stroke="#2d1416" stroke-width="1"/>
 
-  <rect x="{PAD}" y="{TOP_Y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
-  <text x="{PAD + 20}" y="{TOP_Y + 32}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Jesus Arica&apos;s GitHub Stats</text>
-  {"".join(rows_svg)}
-  <circle cx="{cx:.1f}" cy="{cy}" r="{rad}" fill="none" stroke="#2d1416" stroke-width="7"/>
-  <circle cx="{cx:.1f}" cy="{cy}" r="{rad}" fill="none" stroke="{ACCENT}" stroke-width="7"
-          stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx:.1f} {cy})"/>
-  <text x="{cx:.1f}" y="{cy + 7}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="20" font-weight="700">{rank}</text>
+            <rect x="{PAD}" y="{TOP_Y}" width="{CARD_W:.1f}" height="{CARD_H}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
+            <text x="{PAD + 20}" y="{TOP_Y + 32}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Jesus Arica&apos;s GitHub Stats</text>
+            {"".join(rows_svg)}
+            <circle cx="{cx:.1f}" cy="{cy}" r="{rad}" fill="none" stroke="#2d1416" stroke-width="7"/>
+            <circle cx="{cx:.1f}" cy="{cy}" r="{rad}" fill="none" stroke="{ACCENT}" stroke-width="7"
+                    stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx:.1f} {cy})"/>
+            <text x="{cx:.1f}" y="{cy + 7}" text-anchor="middle" fill="{TEXT}" font-family="monospace, 'Courier New'" font-size="20" font-weight="700">{rank}</text>
 
-  {streak_svg}
+            {streak_svg}
 
-  <rect x="{PAD}" y="{lang_y}" width="{W - PAD * 2}" height="{lang_h}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
-  <text x="{PAD + 24}" y="{lang_y + 34}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Most Used Languages</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="#2d1416"/>
-  {"".join(segments)}
-  {"".join(legend_items)}
-</svg>
-"""
+            <rect x="{PAD}" y="{lang_y}" width="{W - PAD * 2}" height="{lang_h}" rx="10" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
+            <text x="{PAD + 24}" y="{lang_y + 34}" fill="{ACCENT_SOFT}" font-family="monospace, 'Courier New'" font-size="14" font-weight="700">Most Used Languages</text>
+            <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="10" rx="5" fill="#2d1416"/>
+            {"".join(segments)}
+            {"".join(legend_items)}
+          </svg>
+          """
 
           out = Path("assets/stats.svg")
           out.parent.mkdir(parents=True, exist_ok=True)
