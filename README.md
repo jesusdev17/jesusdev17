@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <img src="./assets/stats.svg?v=11" width="100%" alt="GitHub Stats" />
+</p>
+
+<p align="center">
   <a href="https://www.linkedin.com/in/jesusarica" target="_blank">
     <img src="https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
   </a>
