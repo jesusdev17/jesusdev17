@@ -36,7 +36,7 @@ jobs:
 
           draw.rounded_rectangle([1, 1, W - 2, H - 2], radius=14, outline=(58, 23, 25, 255), width=2)
 
-          box_x, box_y, box_w, box_h = 75, 24, 232, 232
+          box_x, box_y, box_w, box_h = 48, 24, 232, 232
           draw.rounded_rectangle(
               [box_x - 4, box_y - 4, box_x + box_w + 4, box_y + box_h + 4],
               radius=10,
