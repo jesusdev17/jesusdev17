@@ -27,7 +27,6 @@ jobs:
           import base64
           import html
           import re
-          import urllib.error
           import urllib.request
           from pathlib import Path
 
@@ -36,65 +35,66 @@ jobs:
               (
                   "Lenguajes/",
                   [
-                      ("TypeScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/typescript.svg", "#3178C6"),
-                      ("JavaScript", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/javascript.svg", "#F7DF1E"),
-                      ("Python", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/python.svg", "#3776AB"),
+                      ("TypeScript", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", None),
+                      ("JavaScript", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", None),
+                      ("Python", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", None),
                       ("Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", None),
                   ],
               ),
               (
                   "Frontend/",
                   [
-                      ("HTML5", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/html5.svg", "#E34F26"),
-                      ("CSS3", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/css3.svg", "#1572B6"),
-                      ("React", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/react.svg", "#61DAFB"),
-                      ("Angular", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/angular.svg", "#DD0031"),
-                      ("Vite", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/vite.svg", "#646CFF"),
-                      ("Tailwind", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/tailwindcss.svg", "#06B6D4"),
-                      ("Bootstrap", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/bootstrap.svg", "#7952B3"),
+                      ("HTML5", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", None),
+                      ("CSS3", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", None),
+                      ("React", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", None),
+                      ("Angular", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg", None),
+                      ("Vite", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg", None),
+                      ("Tailwind", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", None),
+                      ("Bootstrap", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", None),
                   ],
               ),
               (
                   "Backend/",
                   [
-                      ("NestJS", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nestjs.svg", "#E0234E"),
-                      ("Express", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/express.svg", "#FFFFFF"),
-                      ("Django", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/django.svg", "#44B78B"),
+                      ("NestJS", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg", None),
+                      ("Express", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", None),
+                      ("Django", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg", None),
                       ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg", None),
                   ],
               ),
               (
                   "Bases de Datos/",
                   [
-                      ("PostgreSQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postgresql.svg", "#4169E1"),
-                      ("MySQL", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mysql.svg", "#4479A1"),
+                      ("PostgreSQL", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", None),
+                      ("MySQL", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", None),
                       ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg", None),
-                      ("Prisma", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/prisma.svg", "#FFFFFF"),
-                      ("Supabase", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/supabase.svg", "#3ECF8E"),
-                      ("Firebase", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/firebase.svg", "#FFCA28"),
-                      ("MongoDB", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/mongodb.svg", "#47A248"),
+                      ("Prisma", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg", None),
+                      ("Supabase", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg", None),
+                      ("Firebase", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg", None),
+                      ("MongoDB", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", None),
                   ],
               ),
               (
                   "DevOps, Cloud & Virtualización/",
                   [
-                      ("Docker", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/docker.svg", "#2496ED"),
-                      ("Git", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/git.svg", "#F05032"),
-                      ("GitHub", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg", "#FFFFFF"),
-                      ("Vercel", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/vercel.svg", "#FFFFFF"),
-                      ("Render", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/render.svg", "#FFFFFF"),
-                      ("Ubuntu", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ubuntu.svg", "#E95420"),
+                      ("Docker", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", None),
+                      ("Git", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", None),
+                      ("GitHub", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", None),
+                      ("Vercel", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg", None),
+                      ("Render", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/render.svg", None),
+                      ("Ubuntu", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg", None),
                       ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg", None),
+                      ("Laragon", "https://cdn.simpleicons.org/laragon/0E83CD", None),
                   ],
               ),
               (
                   "Herramientas, Diseño & Datos/",
                   [
                       ("VS Code", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", None),
-                      ("Postman", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/postman.svg", "#FF6C37"),
-                      ("Figma", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/figma.svg", "#F24E1E"),
+                      ("Postman", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg", None),
+                      ("Figma", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", None),
                       ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg", None),
-                      ("Lucidchart", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/lucid.svg", "#FFFFFF"),
+                      ("Lucidchart", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/lucid.svg", None),
                       ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg", None),
                   ],
               ),
@@ -105,7 +105,7 @@ jobs:
                       ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg", None),
                       ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg", None),
                       ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg", None),
-                      ("Windsurf", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/windsurf.svg", "#FFFFFF"),
+                      ("Windsurf", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/windsurf.svg", None),
                       ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png", None),
                   ],
               ),
@@ -113,7 +113,6 @@ jobs:
 
           def tint_svg(data: bytes, hex_color: str) -> bytes:
               text = data.decode("utf-8", errors="replace")
-              # Add fill attribute to the root <svg ...> tag
               text = re.sub(r"<svg\b", f'<svg fill="{hex_color}"', text, count=1)
               return text.encode("utf-8")
 
