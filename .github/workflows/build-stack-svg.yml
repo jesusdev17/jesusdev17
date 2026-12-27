@@ -28,137 +28,147 @@ jobs:
           import html
           import re
           import time
+          import urllib.error
           import urllib.request
-          import xml.etree.ElementTree as ET
           from pathlib import Path
 
           out_path = Path("assets/stack.svg")
 
-          def load_existing_icons(svg_file: Path) -> dict[str, str]:
-              if not svg_file.exists():
-                  return {}
-              try:
-                  root = ET.fromstring(svg_file.read_text(encoding="utf-8"))
-              except Exception:
-                  return {}
-              ns = {"svg": "http://www.w3.org/2000/svg"}
-              rects = root.findall(".//svg:rect", ns)
-              images = root.findall(".//svg:image", ns)
-              texts = root.findall(".//svg:text", ns)
-              # Fallback simple por etiqueta usando posiciones y textos
-              existing = {}
-              labels = [t.text.strip() for t in texts if t.text and t.text.strip() and not t.text.strip().endswith("/")]
-              href_attr = "{http://www.w3.org/1999/xlink}href"
-              img_map = []
-              for img in images:
-                  href = img.attrib.get("href") or img.attrib.get(href_attr)
-                  x = float(img.attrib.get("x", "0"))
-                  y = float(img.attrib.get("y", "0"))
-                  if href:
-                      img_map.append((y, x, href))
-              label_map = []
-              for t in texts:
-                  txt = (t.text or "").strip()
-                  if not txt or txt == "$ ls stack/" or txt.endswith("/"):
-                      continue
-                  if len(txt) <= 2 and txt.isupper():
-                      continue
-                  x = float(t.attrib.get("x", "0"))
-                  y = float(t.attrib.get("y", "0"))
-                  label_map.append((y, x, txt))
-              for ly, lx, txt in label_map:
-                  best = None
-                  best_dist = 1e9
-                  for iy, ix, href in img_map:
-                      if abs(ix - lx) < 20 and 0 < (ly - iy) < 50:
-                          d = abs(ly - iy) + abs(ix - lx)
-                          if d < best_dist:
-                              best_dist = d
-                              best = href
-                  if best:
-                      existing[txt] = best
-              return existing
-
-          EXISTING_ICONS = load_existing_icons(out_path)
-
-          # Tuple format: (Label, primary_url, fallback_url, optional_light_fill_if_monochrome)
+          # Tuple format: (Label, urls_list, optional_light_fill_if_monochrome)
           SECTIONS = [
               (
                   "Lenguajes/",
                   [
-                      ("TypeScript", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/typescript.svg", None, None),
-                      ("JavaScript", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/javascript.svg", None, None),
-                      ("Python", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/python.svg", None, None),
-                      ("Java", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/java.svg", None, None),
+                      ("TypeScript", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/typescript.svg"], None),
+                      ("JavaScript", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/javascript.svg"], None),
+                      ("Python", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/python.svg"], None),
+                      ("Java", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/java.svg"], None),
                   ],
               ),
               (
                   "Frontend/",
                   [
-                      ("HTML5", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/html5.svg", None, None),
-                      ("CSS3", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/css3.svg", None, None),
-                      ("React", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/reactjs.svg", None, None),
-                      ("Angular", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/angular.svg", None, None),
-                      ("Vite", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vite.svg", None, None),
-                      ("Tailwind", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/tailwind.svg", None, None),
-                      ("Bootstrap", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bootstrap.svg", None, None),
+                      ("HTML5", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/html5.svg"], None),
+                      ("CSS3", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/css3.svg"], None),
+                      ("React", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/reactjs.svg"], None),
+                      ("Angular", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/angular.svg"], None),
+                      ("Vite", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vite.svg"], None),
+                      ("Tailwind", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/tailwind.svg"], None),
+                      ("Bootstrap", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bootstrap.svg"], None),
                   ],
               ),
               (
                   "Backend/",
                   [
-                      ("NestJS", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/nestjs.svg", "#E0234E"),
-                      ("Express", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/express.svg", "#FFFFFF"),
-                      ("Django", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/django.svg", None, None),
-                      ("JWT", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg", None, None),
+                      (
+                          "NestJS",
+                          [
+                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg",
+                              "https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg",
+                          ],
+                          None,
+                      ),
+                      (
+                          "Express",
+                          [
+                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original-wordmark.svg",
+                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/express.svg",
+                          ],
+                          "#FFFFFF",
+                      ),
+                      ("Django", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/django.svg"], None),
+                      ("JWT", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"], None),
                   ],
               ),
               (
                   "Bases de Datos/",
                   [
-                      ("PostgreSQL", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgresql.svg", None, None),
-                      ("MySQL", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql.svg", None, None),
-                      ("SQL Server", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg", None, None),
-                      ("Prisma", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/prisma.svg", "#FFFFFF"),
-                      ("Supabase", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/supabase.svg", None, None),
-                      ("Firebase", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/firebase.svg", None, None),
-                      ("MongoDB", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mongodb.svg", None, None),
+                      ("PostgreSQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgresql.svg"], None),
+                      ("MySQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql.svg"], None),
+                      ("SQL Server", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"], None),
+                      (
+                          "Prisma",
+                          [
+                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
+                              "https://raw.githubusercontent.com/devicons/devicon/master/icons/prisma/prisma-original.svg",
+                          ],
+                          "#FFFFFF",
+                      ),
+                      ("Supabase", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/supabase.svg"], None),
+                      ("Firebase", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/firebase.svg"], None),
+                      ("MongoDB", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mongodb.svg"], None),
                   ],
               ),
               (
                   "DevOps, Cloud & Virtualización/",
                   [
-                      ("Docker", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg", None, None),
-                      ("Git", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/git.svg", None, None),
-                      ("GitHub", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/github-light.svg", None, None),
-                      ("Vercel", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vercel-light.svg", None, None),
-                      ("Render", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/render.svg", None, "#FFFFFF"),
-                      ("Ubuntu", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ubuntu.svg", None, None),
-                      ("VMware", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg", None, None),
-                      ("Laragon", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/laragon.svg", None, "#0E83CD"),
-                      ("XAMPP", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/xampp.svg", None, "#FB7A24"),
+                      ("Docker", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"], None),
+                      ("Git", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/git.svg"], None),
+                      ("GitHub", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/github-light.svg"], None),
+                      ("Vercel", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vercel-light.svg"], None),
+                      (
+                          "Render",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/render.svg",
+                              "https://unpkg.com/simple-icons@latest/icons/render.svg",
+                          ],
+                          "#FFFFFF",
+                      ),
+                      ("Ubuntu", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ubuntu.svg"], None),
+                      ("VMware", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/vmware-workstation-pro.svg"], None),
+                      (
+                          "Laragon",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/laragon.svg",
+                              "https://unpkg.com/simple-icons@latest/icons/laragon.svg",
+                          ],
+                          "#0E83CD",
+                      ),
+                      (
+                          "XAMPP",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/xampp.svg",
+                              "https://unpkg.com/simple-icons@latest/icons/xampp.svg",
+                          ],
+                          "#FB7A24",
+                      ),
                   ],
               ),
               (
                   "Herramientas, Diseño & Datos/",
                   [
-                      ("VS Code", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vscode.svg", None, None),
-                      ("Postman", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postman.svg", None, None),
-                      ("Figma", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/figma.svg", None, None),
-                      ("draw.io", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg", None, None),
-                      ("Lucidchart", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/lucid.svg", None, "#FFFFFF"),
-                      ("Power BI", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg", None, None),
+                      ("VS Code", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vscode.svg"], None),
+                      ("Postman", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postman.svg"], None),
+                      ("Figma", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/figma.svg"], None),
+                      ("draw.io", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg"], None),
+                      (
+                          "Lucidchart",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/lucidchart.svg",
+                              "https://unpkg.com/simple-icons@latest/icons/lucid.svg",
+                          ],
+                          "#FFFFFF",
+                      ),
+                      ("Power BI", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/powerbi.svg"], None),
                   ],
               ),
               (
                   "IA & Asistentes de Código/",
                   [
-                      ("Gemini", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg", None, None),
-                      ("Codex", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg", None, None),
-                      ("Claude Code", "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg", None, None),
-                      ("Ollama", "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg", None, None),
-                      ("Windsurf", "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/windsurf.svg", None, "#FFFFFF"),
-                      ("Antigravity", "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png", None, None),
+                      ("Gemini", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg"], None),
+                      ("Codex", ["https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg"], None),
+                      ("Claude Code", ["https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"], None),
+                      ("Ollama", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg"], None),
+                      (
+                          "Windsurf",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/windsurf.svg",
+                              "https://unpkg.com/simple-icons@latest/icons/windsurf.svg",
+                          ],
+                          "#FFFFFF",
+                      ),
+                      ("Antigravity", ["https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png"], None),
                   ],
               ),
           ]
@@ -172,40 +182,33 @@ jobs:
               text = re.sub(r"<svg\b", f'<svg fill="{hex_color}"', text, count=1)
               return text.encode("utf-8")
 
-          def try_fetch(url: str, light_fill: str | None):
-              for attempt in range(3):
-                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                  try:
-                      with urllib.request.urlopen(req, timeout=20) as resp:
-                          data = resp.read()
-                          ctype = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
-                          if url.endswith(".svg") or "svg" in ctype:
-                              data = apply_fill_if_needed(data, light_fill)
-                              mime = "image/svg+xml"
-                          elif url.endswith(".png") or "png" in ctype:
-                              mime = "image/png"
+          def fetch_data_uri(label: str, urls: list[str], light_fill: str | None):
+              for url in urls:
+                  for attempt in range(2):
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                      try:
+                          with urllib.request.urlopen(req, timeout=15) as resp:
+                              data = resp.read()
+                              if not data or b"<html" in data[:200].lower():
+                                  raise ValueError("Invalid/HTML response")
+                              ctype = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                              if url.endswith(".svg") or "svg" in ctype:
+                                  data = apply_fill_if_needed(data, light_fill)
+                                  mime = "image/svg+xml"
+                              elif url.endswith(".png") or "png" in ctype:
+                                  mime = "image/png"
+                              else:
+                                  mime = "image/svg+xml"
+                              b64 = base64.b64encode(data).decode("ascii")
+                              return f"data:{mime};base64,{b64}"
+                      except urllib.error.HTTPError as exc:
+                          print(f"[WARN] {label} HTTP {exc.code} -> {url}")
+                          break
+                      except Exception as exc:
+                          if attempt == 1:
+                              print(f"[WARN] {label} ERR -> {url}: {exc}")
                           else:
-                              mime = "image/svg+xml"
-                          b64 = base64.b64encode(data).decode("ascii")
-                          return f"data:{mime};base64,{b64}"
-                  except Exception as exc:
-                      if attempt == 2:
-                          print(f"[WARN] Failed {url}: {exc}")
-                      else:
-                          time.sleep(1.5 * (attempt + 1))
-              return None
-
-          def fetch_data_uri(label: str, primary: str, fallback: str | None, light_fill: str | None):
-              uri = try_fetch(primary, light_fill)
-              if uri:
-                  return uri
-              if fallback:
-                  uri = try_fetch(fallback, light_fill)
-                  if uri:
-                      return uri
-              if label in EXISTING_ICONS:
-                  print(f"[INFO] Reusing existing icon for {label}")
-                  return EXISTING_ICONS[label]
+                              time.sleep(1.0)
               return None
 
           WIDTH = 900
@@ -226,7 +229,7 @@ jobs:
               )
               y += 10
 
-              for idx, (label, primary, fallback, light_fill) in enumerate(items):
+              for idx, (label, urls, light_fill) in enumerate(items):
                   row = idx // COLS
                   col = idx % COLS
                   x = PAD_X + col * (CARD_W + COL_GAP)
@@ -237,7 +240,7 @@ jobs:
                       f'rx="8" fill="#1b0c0e" stroke="#3a1719" stroke-width="1"/>'
                   )
 
-                  uri = fetch_data_uri(label, primary, fallback, light_fill)
+                  uri = fetch_data_uri(label, urls, light_fill)
                   icon_size = 28
                   icon_x = x + (CARD_W - icon_size) / 2
                   icon_y = cy + 9
