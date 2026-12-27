@@ -77,7 +77,7 @@ jobs:
                           ],
                           "#FFFFFF",
                       ),
-                      ("Django", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/django.svg"], None),
+                      ("Django", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/django.svg"], 44B78B),
                       ("JWT", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"], None),
                   ],
               ),
