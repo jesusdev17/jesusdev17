@@ -71,13 +71,11 @@ jobs:
                       (
                           "Express",
                           [
-                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original-wordmark.svg",
-                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
-                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/express.svg",
+                              "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/express.svg",
                           ],
                           "#FFFFFF",
                       ),
-                      ("Django", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/django.svg"], 44B78B),
+                      ("Django", ["https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/django.svg"], 44B78B),
                       ("JWT", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"], None),
                   ],
               ),
