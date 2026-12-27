@@ -83,14 +83,6 @@ jobs:
                           "#44B78B",
                       ),
                       ("JWT", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jwt-io-light.svg"], None),
-                  ],
-              ),
-              (
-                  "Bases de Datos/",
-                  [
-                      ("PostgreSQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgresql.svg"], None),
-                      ("MySQL", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mysql-light.svg"], None),
-                      ("SQL Server", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"], None),
                       (
                           "Prisma",
                           [
@@ -100,11 +92,19 @@ jobs:
                       ),
                       ("Supabase", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/supabase.svg"], None),
                       ("Firebase", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/firebase.svg"], None),
+                  ],
+              ),
+              (
+                  "Bases de Datos/",
+                  [
+                      ("PostgreSQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgresql.svg"], None),
+                      ("MySQL", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mysql-light.svg"], None),
+                      ("SQL Server", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"], None),
                       ("MongoDB", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mongodb.svg"], None),
                   ],
               ),
               (
-                  "DevOps, Cloud & Virtualización/",
+                  "Entornos, DevOps & Cloud/",
                   [
                       ("Docker", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"], None),
                       ("Git", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/git.svg"], None),
