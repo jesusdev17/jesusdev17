@@ -94,8 +94,7 @@ jobs:
                       (
                           "Prisma",
                           [
-                              "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
-                              "https://raw.githubusercontent.com/devicons/devicon/master/icons/prisma/prisma-original.svg",
+                              "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/prisma.svg",
                           ],
                           "#FFFFFF",
                       ),
