@@ -89,7 +89,7 @@ jobs:
                   "Bases de Datos/",
                   [
                       ("PostgreSQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgresql.svg"], None),
-                      ("MySQL", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql.svg"], None),
+                      ("MySQL", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/mysql.svg"], None),
                       ("SQL Server", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/azure-sql-server.svg"], None),
                       (
                           "Prisma",
