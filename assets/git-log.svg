@@ -15,15 +15,12 @@
   
   <rect x="42" y="139" width="12" height="12" rx="2" fill="#ff2a3c" />
   <text x="76" y="150" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="14">
-    💻 Desarrollador web full-stack en formación, enfocado en Frontend, Backend, APIs, Bases de Datos y Docker.
+    💻 Desarrollador Full-Stack enfocado en Frontend, Backend, APIs, Bases de Datos y Docker.
   </text>
 
   
   <rect x="42" y="190" width="12" height="12" rx="2" fill="#ff2a3c" />
   <text x="76" y="201" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="14">
-    📊 Analista de datos y BI en formación, enfocado en modelado, dashboards en Power BI
-  </text>
-  <text x="100" y="225" fill="#e6e6e6" font-family="monospace, &#39;Courier New&#39;" font-size="14">
-    y automatización de reportes en Excel.
+    💡 Diseño skills e integro agentes de IA y prompts para agilizar arquitectura y prototipado.
   </text>
 </svg>
