@@ -162,6 +162,14 @@ jobs:
                       ("Gemini", ["https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg"], None),
                       ("Codex", ["https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg"], None),
                       ("Claude Code", ["https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg"], None),
+                      (
+                          "OpenCode",
+                          [
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/opencode-dark.svg",
+                              "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/opencode.svg",
+                          ],
+                          None,
+                      ),
                       ("Ollama", ["https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ollama.svg"], None),
                       (
                           "Windsurf",
